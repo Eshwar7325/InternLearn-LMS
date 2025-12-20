@@ -79,7 +79,7 @@ CREATE INDEX IF NOT EXISTS idx_certificates_student ON certificates(student_id);
 INSERT INTO users (email, password, name, role, is_approved)
 VALUES (
   'admin@internlearn.com',
-  '$2b$10$n7vSNjW1yDCardRmkS61LeTRfJgA9b2tVMeRmLFOjxw33ASUnHhuC',
+  '$2b$10$wwb.U4ofJdrEt5jfOHc/kuCQkYbhDqiszHzsK/UOZ7dzkjvglEvs2',
   'System Admin',
   'admin',
   true
@@ -87,7 +87,7 @@ VALUES (
 
 -- If admin exists but with wrong password, update it
 UPDATE users 
-SET password = '$2b$10$n7vSNjW1yDCardRmkS61LeTRfJgA9b2tVMeRmLFOjxw33ASUnHhuC'
+SET password = '$2b$10$wwb.U4ofJdrEt5jfOHc/kuCQkYbhDqiszHzsK/UOZ7dzkjvglEvs2'
 WHERE email = 'admin@internlearn.com';
 
 -- Row Level Security (RLS) Policies
