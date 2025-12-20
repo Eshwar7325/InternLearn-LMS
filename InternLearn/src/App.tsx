@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 
@@ -25,6 +25,26 @@ import CourseStudents from './pages/mentor/CourseStudents';
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
 import UserManagement from './pages/admin/UserManagement';
+
+// Root redirect component - redirects based on auth status
+function RootRedirect() {
+  const { user, isAuthenticated, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
+  
+  if (isAuthenticated && user) {
+    const dashboardPath = user.role === 'admin' ? '/admin' : user.role === 'mentor' ? '/mentor' : '/student';
+    return <Navigate to={dashboardPath} replace />;
+  }
+  
+  return <Navigate to="/login" replace />;
+}
 
 function App() {
   return (
@@ -95,9 +115,9 @@ function App() {
             <Route path="users" element={<UserManagement />} />
           </Route>
 
-          {/* Default Redirect */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          {/* Default Redirect - checks auth status */}
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="*" element={<RootRedirect />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
