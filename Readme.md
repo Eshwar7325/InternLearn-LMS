@@ -17,6 +17,7 @@
 ## 📋 Table of Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -36,6 +37,22 @@
 ## 🌟 Overview
 
 **InternLearn** is a full-stack Learning Management System (LMS) designed to facilitate online learning for internship programs. It provides a platform where mentors can create and manage courses, students can enroll and track their progress, and administrators can oversee the entire system.
+
+---
+
+## 📸 Screenshots
+
+### Login Page
+<div align="center">
+<img src="screenshots/login.png" alt="Login Page" width="800"/>
+<p><em>Clean and modern login interface with email and password authentication</em></p>
+</div>
+
+### Student Dashboard
+<div align="center">
+<img src="screenshots/student-dashboard.png" alt="Student Dashboard" width="800"/>
+<p><em>Student dashboard showing enrolled courses, progress statistics, and course completion status</em></p>
+</div>
 
 ---
 
