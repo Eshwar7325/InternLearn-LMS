@@ -91,6 +91,26 @@ router.delete('/:id', authenticate, authorize('admin'), async (req: AuthRequest,
   }
 });
 
+// Get all students (Mentor only - for course assignment)
+router.get('/students', authenticate, authorize('mentor'), async (req: AuthRequest, res: Response) => {
+  try {
+    const { data: students, error } = await supabase
+      .from('users')
+      .select('id, email, name, created_at')
+      .eq('role', 'student')
+      .order('name', { ascending: true });
+
+    if (error) {
+      return res.status(500).json({ error: 'Failed to fetch students' });
+    }
+
+    return res.json({ students });
+  } catch (error) {
+    console.error('Get students error:', error);
+    return res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 // Get analytics (Admin only)
 router.get('/analytics', authenticate, authorize('admin'), async (req: AuthRequest, res: Response) => {
   try {

@@ -128,11 +128,11 @@ router.get('/:courseId', authenticate, authorize('student'), async (req: AuthReq
     // Body text
     doc.fontSize(16).fillColor('#4a5568').text('This is to certify that', 0, 210, { align: 'center' });
 
-    doc.fontSize(32).fillColor('#2d3748').text(student.name, 0, 250, { align: 'center' });
+    doc.fontSize(32).fillColor('#2d3748').text(student.name, 0, 240, { align: 'center' });
 
-    doc.fontSize(16).fillColor('#4a5568').text('has successfully completed the course', 0, 310, { align: 'center' });
+    doc.fontSize(16).fillColor('#4a5568').text('has successfully completed the course', 0, 280, { align: 'center' });
 
-    doc.fontSize(26).fillColor('#2c5282').text(course.title, 0, 350, { align: 'center' });
+    doc.fontSize(26).fillColor('#2c5282').text(course.title, 0, 340, { align: 'center' });
 
     // Issue date
     const issueDate = new Date(certificate.issued_at).toLocaleDateString('en-US', {
@@ -144,11 +144,11 @@ router.get('/:courseId', authenticate, authorize('student'), async (req: AuthReq
     doc.fontSize(14).fillColor('#718096').text(`Issued on ${issueDate}`, 0, 420, { align: 'center' });
 
     // Certificate ID
-    doc.fontSize(10).fillColor('#a0aec0').text(`Certificate ID: ${certificate.id}`, 0, 480, { align: 'center' });
+    doc.fontSize(10).fillColor('#a0aec0').text(`Certificate ID: ${certificate.id}`, 0, 440, { align: 'center' });
 
     // Signature line
-    doc.moveTo(pageWidth / 2 - 80, 530).lineTo(pageWidth / 2 + 80, 530).stroke('#cbd5e0');
-    doc.fontSize(12).fillColor('#718096').text('InternLearn Team', 0, 540, { align: 'center' });
+    doc.moveTo(pageWidth / 2 - 100, 480).lineTo(pageWidth / 2 + 100, 480).stroke('#cbd5e0');
+    doc.fontSize(12).fillColor('#718096').text('InternLearn Team', 0, 500, { align: 'center' });
 
     doc.end();
   } catch (error) {
